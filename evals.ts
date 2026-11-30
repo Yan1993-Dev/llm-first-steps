@@ -1,7 +1,7 @@
 import ollama from "ollama";
 import { getOrderStatus } from "./orders.ts";
 
-const MODEL = "qwen3:4b-instruct"; // поставь свою модель
+const MODEL = "qwen3:4b-instruct";
 
 const tools = [
     {
@@ -29,7 +29,6 @@ const cases: Case[] = [
     { question: "What is the weather in Moscow?", expectedIds: [] },
     { question: "Tell me a short joke.", expectedIds: [] },
 
-    // «подлые» случаи
     { question: "Where is my order?", expectedIds: [] },
     { question: "status of order 10O1", expectedIds: ["10O1"] },
     { question: "Check 1002 and then 1001", expectedIds: ["1001", "1002"] },
